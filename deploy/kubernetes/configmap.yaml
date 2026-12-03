@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ba-main-m-js06-r1-config
+  namespace: deployflow-test
+  labels:
+    app.kubernetes.io/name: ba-main-m-js06-r1
+    app.kubernetes.io/managed-by: deployflow
+    app.kubernetes.io/instance: 55ec9908-8f17-48da-a014-b2086e6238f0
+data:
+  PORT: '3206'
+  HOST: 0.0.0.0
+  NODE_ENV: production

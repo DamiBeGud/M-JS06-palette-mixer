@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ba-main-m-js06-r1
+  namespace: deployflow-test
+  labels: &id001
+    app.kubernetes.io/name: ba-main-m-js06-r1
+    app.kubernetes.io/managed-by: deployflow
+    app.kubernetes.io/instance: 55ec9908-8f17-48da-a014-b2086e6238f0
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+      annotations:
+        deployflow.io/config-sha256: c62f7db8119d572e31ff0e19a07930e87d1746237c07d90e508b0e7931e30397
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: ba-main-m-js06-r1
+        image: ghcr.io/damibegud/m-js06-palette-mixer:8419d6f04a1988331234c2a12e4cd407bd4ecce4
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3206
+          name: http
+        envFrom:
+        - configMapRef:
+            name: ba-main-m-js06-r1-config
+        env: []
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+        livenessProbe:
+          httpGet:
+            path: /readyz
+            port: http
